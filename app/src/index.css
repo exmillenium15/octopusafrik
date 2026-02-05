@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600&family=Poppins:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 270 60% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 270 60% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 60% 8%;
+    --primary: 270 60% 8%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 30% 95%;
+    --secondary-foreground: 270 60% 8%;
+    --muted: 270 30% 95%;
+    --muted-foreground: 270 20% 40%;
+    --accent: 51 100% 50%;
+    --accent-foreground: 270 60% 8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 270 20% 85%;
+    --input: 270 20% 90%;
+    --ring: 51 100% 50%;
+    --radius: 0.625rem;
+
+    /* Brand Custom Properties - Darker Purple */
+    --brand-purple: #1a0a2e;
+    --brand-purple-light: #2d1b4e;
+    --brand-purple-lighter: #3d2b5e;
+    --brand-purple-dark: #0d0518;
+    --brand-gold: #FFD700;
+    --brand-gold-dark: #CC9900;
+    --brand-gold-light: #FFE44D;
+
+    /* Easing Functions */
+    --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-expo-in: cubic-bezier(0.7, 0, 0.84, 0);
+    --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-dramatic: cubic-bezier(0.87, 0, 0.13, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-liquid: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .dark {
+    --background: 270 60% 5%;
+    --foreground: 0 0% 100%;
+    --card: 270 50% 8%;
+    --card-foreground: 0 0% 100%;
+    --popover: 270 50% 8%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 51 100% 50%;
+    --primary-foreground: 270 60% 8%;
+    --secondary: 270 40% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 270 40% 12%;
+    --muted-foreground: 270 20% 70%;
+    --accent: 51 100% 50%;
+    --accent-foreground: 270 60% 8%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 270 30% 18%;
+    --input: 270 30% 15%;
+    --ring: 51 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Effect */
+  .glass {
+    backdrop-filter: blur(20px) saturate(180%);
+    background: linear-gradient(
+      135deg,
+      rgba(26, 10, 46, 0.9) 0%,
+      rgba(45, 27, 78, 0.8) 100%
+    );
+  }
+
+  .glass-light {
+    backdrop-filter: blur(20px) saturate(180%);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.7) 100%
+    );
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--brand-gold) 0%, var(--brand-gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glow Effects */
+  .glow-gold {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 30px rgba(26, 10, 46, 0.5);
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    @apply relative overflow-hidden bg-gradient-to-r from-brand-gold to-brand-gold-dark text-brand-purple font-display font-semibold px-8 py-4 rounded-lg transition-all duration-300;
+  }
+
+  .btn-primary::before {
+    content: '';
+    @apply absolute top-1/2 left-1/2 w-0 h-0 bg-white/20 rounded-full -translate-x-1/2 -translate-y-1/2 transition-all duration-500;
+  }
+
+  .btn-primary:hover::before {
+    @apply w-[300px] h-[300px];
+  }
+
+  .btn-primary:hover {
+    @apply -translate-y-0.5 shadow-glow;
+  }
+
+  .btn-secondary {
+    @apply relative border-2 border-brand-gold text-brand-gold font-display font-semibold px-8 py-4 rounded-lg transition-all duration-300 bg-transparent;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-brand-gold/10 shadow-glow;
+  }
+
+  /* Card 3D Effect */
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.4s var(--ease-expo-out);
+  }
+
+  .card-3d:hover {
+    transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) scale(1.02);
+  }
+
+  /* Floating Animation */
+  .floating {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .floating-slow {
+    animation: float-slow 8s ease-in-out infinite;
+  }
+
+  /* Shimmer Effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 215, 0, 0.3) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  /* Underline Animation */
+  .underline-animate {
+    @apply relative;
+  }
+
+  .underline-animate::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 w-0 h-0.5 bg-brand-gold transition-all duration-300 -translate-x-1/2;
+  }
+
+  .underline-animate:hover::after {
+    @apply w-full;
+  }
+
+  /* Notification Toast */
+  .notification-toast {
+    @apply fixed z-50 bg-white dark:bg-brand-purple-light rounded-lg shadow-xl p-4 flex items-center gap-3;
+    animation: slide-in-right 0.5s var(--ease-expo-out);
+  }
+
+  .notification-toast.hide {
+    animation: slide-out-right 0.5s var(--ease-expo-out) forwards;
+  }
+
+  /* Countdown Timer */
+  .countdown-digit {
+    @apply relative bg-gradient-to-b from-brand-gold to-brand-gold-dark text-brand-purple font-display font-bold text-2xl md:text-4xl w-12 md:w-16 h-16 md:h-20 flex items-center justify-center rounded-lg;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+  }
+
+  .countdown-digit::before {
+    content: '';
+    @apply absolute inset-x-0 top-1/2 h-px bg-black/20;
+  }
+
+  /* Particle Background */
+  .particles-container {
+    @apply absolute inset-0 overflow-hidden pointer-events-none;
+  }
+
+  .particle {
+    @apply absolute w-1 h-1 bg-brand-gold/30 rounded-full;
+    animation: float 10s ease-in-out infinite;
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-purple-light rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-purple;
+  }
+}
+
+@layer utilities {
+  /* Text Shadow */
+  .text-shadow-glow {
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  }
+
+  /* Backdrop Blur */
+  .backdrop-blur-strong {
+    backdrop-filter: blur(30px);
+  }
+
+  /* Transition Timing */
+  .transition-expo {
+    transition-timing-function: var(--ease-expo-out);
+  }
+
+  .transition-elastic {
+    transition-timing-function: var(--ease-elastic);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
